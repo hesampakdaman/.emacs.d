@@ -1541,7 +1541,9 @@ wrong for the time of day. The last applied mode is saved with
            (<= current-hours sunset))))
 
   (defun hesam-matugen--apply (state wallpaper)
-    "Internal function to execute matugen for STATE and WALLPAPER."
+    "Internal function to execute matugen for STATE and WALLPAPER.
+  Its hooks call `hyprctl', so make sure the daemon knows the instance."
+    (hesam-hyprland--ensure-env)
     (start-process
      "matugen-process" nil
      "matugen" "image" (expand-file-name wallpaper)
